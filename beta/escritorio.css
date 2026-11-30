@@ -90,7 +90,9 @@ aside{grid-row:1/3;border-right:1px solid var(--line);background:var(--sur);
 .marca .ins svg{width:16px;height:16px;fill:currentColor}
 .marca .ins img{width:24px;height:24px;object-fit:contain;display:block}
 /* marca de agua del lienzo: fija al marco, nunca sobre el contenido */
-.marcagua{position:absolute;right:-5%;bottom:-6%;width:40%;height:auto;opacity:.04;
+/* 29/11: mismo criterio que el móvil (Daniel: «que no queden partes fuera de la pantalla y que no quede tan arrimada a los bordes solo de un lado»): ENTERA y CENTRADA en el
+   lienzo, sin sangrar. Antes `right:-5%; bottom:-6%` la sacaba 47 px por la derecha y 51 por abajo a 1366×900. El alto la topa (50 dvh de ancho = 60 dvh de alto). */
+.marcagua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(40%,50dvh);height:auto;opacity:.04;
   z-index:0;pointer-events:none}
 main{z-index:1}
 .marca .nm{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
@@ -205,6 +207,7 @@ main.entrando>*:nth-child(4){animation-delay:.15s}
 .btn.no{color:var(--red2);border-color:rgba(255,74,79,.45)}
 .btn.sm{padding:5px 10px;font-size:11px;font-weight:500}
 .btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.psel-hoja .btn.full{width:100%;padding:10px 13px;font-size:13px}   /* 28/11 (rosterapp, C): los botones de la ficha del roster, a todo el ancho del cajón */
 
 /* ══ LO QUE SE QUEDABA EN LA HOJA DEL MOVIL (224.ª, 22/08) ═════════════════════
    ⛔ `escritorio.html` carga UNA sola hoja (linea 19), asi que una clase definida solo en
@@ -291,6 +294,11 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
 .pick.on{color:#fff;border-color:var(--red);background:rgba(228,30,37,.18)}
 /* 04/11: los 4 pinceles (`_pincelChipsHTML_`, comun.js): como `.pick`, con el color de cada pincel inline (`PINCEL_COL`). */
 .pincel-chip{cursor:pointer;font-family:var(--sans);font-size:12.5px;padding:6px 12px;border-radius:20px;border:2px solid var(--line);color:var(--ink2);background:var(--sur2);white-space:nowrap;font-weight:600}
+/* 29/11 (N056 · Daniel, vídeo: «que ya venga ensanchado de fábrica […] que ocupen lo mismo que "Reutilizar…"»): en «Tu disponibilidad» los pinceles reparten TODO el ancho (como el móvil, `.tpin`): anchos por reparto, no por contenido, para que el icono del coche NO ensanche al marcarlo; «No puedo» más corto. */
+[data-mtpinceles]{flex-wrap:nowrap}
+[data-mtpinceles] .pincel-chip{flex:3 1 0;min-width:min-content;white-space:normal;line-height:1.15;text-align:center;padding-left:4px;padding-right:4px}
+[data-mtpinceles] .pincel-chip[data-mtpin2="no"]{flex:2 1 0}
+[data-mtpinceles] .pincel-chip svg{vertical-align:-2px}
 /* 01/11 (Daniel): «no quiero que aparezca el tick […] Me sirve con que se ilumine en rojo»: lo elegido es SÓLO el rojo de `.pick.on`. */
 /* reparto del turno: una fila por persona marcada, con su rol y sus distintivos */
 .repf{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -315,6 +323,7 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
 .coche .pick,.coche .psel-c{font-family:inherit;font-size:12.5px;letter-spacing:0}
 .coche-pre{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--ink2)}
 .coche-pre .nx-elige{width:auto}
+.ct-fila .nx-elige{width:auto;flex:0 0 auto}   /* 29/11: cerrar turno, «Quién fue»: el Sí/No junto a su nombre y a «llevó coche» */
 .coche .psel-campo{max-width:460px}
 .coche-gente{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
 .coche-gente .coche-c:last-child{margin-bottom:0}
@@ -341,11 +350,16 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
    `:has(>.a)` porque `.fila` también la usa Horas con otra forma (`.k`). */
 .fila:has(>.a){display:flex;align-items:center;gap:12px;padding:11px 13px}
 .fila>.a{flex:1;min-width:0}
+.fila.clic{cursor:pointer}   /* la fila del acta en la ficha de una reunión (`_actaReuHTML_`): se toca, así que lo parece (igual que en movil.css) */
 .fila>.a b{display:block;font-size:13px}
 .fila>.a small{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 .fila>.d{flex:none}
 .dec .der{display:flex;align-items:center;gap:9px;flex:none}
 .dec .chev{color:var(--ink3);font-family:var(--mono)}
+/* 28/11 (23:05, Daniel): la tarjeta de documento — abajo, la referencia en chapita gris a la izquierda y el estado a la derecha; si no caben, bajan los chips (nunca se parte la referencia). */
+.dec .dpie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:8px}
+.dec .dpie .dref{flex:none;text-transform:none;letter-spacing:.02em;font-size:11px;margin-right:auto}
+.dec .dpie .der{flex:0 1 auto;flex-wrap:wrap;margin-left:auto}
 
 /* ── «LO QUE TE TOCA A TI» (31/10) — filas tipo tarjeta: icono con su tono, título, una línea de detalle y la acción a la
    derecha. Rojo = caduca o te cuesta una sanción; azul telemático = informativo (la próxima reunión). ─────────────── */
@@ -537,6 +551,7 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
 .paso .tx small{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 
 .nota{font-size:11.5px;color:var(--ink3);line-height:1.6;padding:11px 13px;border-top:1px solid var(--line)}
+[data-qpbox]:empty{display:none}   /* refutar-noche2b: el hueco de «quién puede» vacío no ocupa sitio hasta que se toca una celda */
 .nota b{color:var(--ink2)}
 .vac{padding:26px 14px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.6}
 .vac>b:first-child{display:block;color:var(--ink2);font-family:var(--sans);font-size:13px;font-weight:600;margin-bottom:5px}
@@ -557,6 +572,13 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
    en reposo `.tost` lleva `pointer-events:none`. Sin esto no habría forma de cerrarlo. */
 .tost.fijo{pointer-events:auto;cursor:pointer}
 @keyframes latido{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
+/* 28/11 (v4-03 @57.6, Daniel): el reloj de la reunión en curso es el «reloj muy bonito» de Fichar (`.sesion`, como en `movil.css`) */
+.sesion{display:flex;flex-direction:column;align-items:center;padding:14px 0 4px}
+.sesion .rel{font-family:var(--mono);font-size:48px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.sesion .est{margin-top:9px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink3)}
+.sesion .est .d{width:7px;height:7px;border-radius:50%;background:var(--ink3);flex:none}
+.sesion.corre .est .d{background:var(--red);animation:latido 1.9s ease-in-out infinite}
+.sesion.corre .est{color:var(--red2)}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
@@ -619,6 +641,10 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
 /* El coche se ve SIN pasar el ratón: sin coche muchos turnos no salen. */
 .dcel .dch{position:absolute;top:1px;right:3px;font-size:11px;line-height:1;
   filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+/* 28/11 (`_celdaCochesHTML_`, comun.js): igual que en el móvil — un sitio, el coche arriba en el centro; los dos, cada coche en la esquina de su lado de la diagonal. */
+.dcel .cch{position:absolute;top:1px;right:3px;font-size:11px;line-height:1;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.dcel .cch.cch-c{left:50%;right:auto;transform:translateX(-50%)}
+.dcel .cch.cch-bl{top:auto;bottom:1px;left:3px;right:auto}
 .ddet{margin-top:11px;border-top:1px solid var(--line);padding-top:11px;font-size:12.5px;
   line-height:1.6;min-height:86px}
 .ddet h5{margin:0 0 6px;font-size:12px;color:var(--ink2);font-weight:600}
@@ -637,7 +663,7 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
    completa, pintas encima con zoom para precisar, y al salir se fusionan las dos capas.
    ═════════════════════════════════════════════════════════════════════════ */
 .bzfoto{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-.bzfoto .mini{width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none;
+.bzfoto img.mini{width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none;
   border:1px solid var(--line);background:#000}
 .bzfoto .tx{flex:1;min-width:0;font-size:11.5px;color:var(--ink3);line-height:1.45}
 .bzfoto .tx b{display:block;color:var(--ink2);font-size:12.5px}
@@ -908,7 +934,10 @@ tr.tur-sel td:first-child{box-shadow:inset 2px 0 0 var(--red2)}
   display:flex;flex-direction:column;justify-content:space-between;gap:4px;color:var(--ink3);transition:background .4s,border-color .4s}
 .asisC b{font-weight:600;font-size:13.5px;color:var(--ink2)}
 .asisC span{font-family:var(--mono);font-size:11px;min-height:1em}
-.asisC.vis{border-color:var(--warn);background:rgba(232,145,46,.13);color:var(--warn)}
+.asisC.vis{color:var(--ink2)}   /* 29/11: «ha abierto la app» ya no es amarillo: el amarillo es «marcado a mano» (.man), como en el móvil */
+.asisC.man{border-color:var(--warn);background:rgba(232,145,46,.16);color:var(--warn)}
+.asisC.man b{color:#fff}
+.asisBloque{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 0}
 .asisC.ok{border-color:var(--ok);background:rgba(62,180,137,.2);color:var(--ok)}
 .asisC.ok b{color:#fff}
 .asisC{cursor:pointer}
@@ -960,7 +989,7 @@ tr.tur-sel td:first-child{box-shadow:inset 2px 0 0 var(--red2)}
 .tarl table{table-layout:fixed;min-width:1000px}
 .tarl th,.tarl td{overflow:hidden;text-overflow:ellipsis}
 .tarl th:nth-child(2){width:172px}.tarl th:nth-child(3){width:150px}.tarl th:nth-child(4){width:92px}
-.tarl th:nth-child(5){width:max(130px,11em)}.tarl th:nth-child(6){width:max(104px,calc(9.2em + 24px))}   /* refutar123: «Vence» crece con la letra (la fecha, en mono, son 10 caracteres: con el 130 % salía «16/11/2…») */.tarl th:nth-child(7){width:170px}
+.tarl th:nth-child(5){width:max(130px,11em)}.tarl th:nth-child(6){width:max(150px,calc(13em + 24px))}   /* 29/11 (N034): «venció hace 100 días» en una línea */   /* refutar123: «Vence» crece con la letra (la fecha, en mono, son 10 caracteres: con el 130 % salía «16/11/2…») */.tarl th:nth-child(7){width:170px}
 .tarl td:first-child{white-space:normal;overflow-wrap:anywhere}
 .chip.tuni{white-space:nowrap}
 /* 02/11 (tareasatras): a menos de 1320 px la tabla (1000 mín.) no cabe y estado y fecha quedaban tras el scroll. Daniel: «ocultar
@@ -1067,10 +1096,38 @@ main>.pan:has(.tw),main>div>.pan:has(.tw){max-width:1280px}
 .vnew .vin,.votl .vin,.vin{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--sur2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
 .vorow{display:flex;gap:6px;margin-top:6px;align-items:center}
 .vx{background:none;border:0;color:var(--ink3);cursor:pointer;font:inherit;padding:8px;min-height:36px}
-.vplan{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.vplan{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:8px 0}   /* 29/11 (v4-11 @57.2, «no debería de haber pisos»): rótulo y plantillas en UNA fila */
+.vplan .sc{flex:none}
+.vplan .pick{flex:1 1 auto;min-width:0;white-space:nowrap;padding-left:6px;padding-right:6px;font-size:11.5px;letter-spacing:0}
+.vplan .pick:last-child{flex:none}
 .vsws{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .vsw{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+/* 28/11 (votaciones, v4-11): el rótulo a la izquierda en UNA línea y el Sí/No a la derecha de todo; plazo centrado; «Convocar a» con sus tres opciones en una fila; «+ Opción» con aire. */
+.vsw .vswt{flex:1 1 auto;min-width:0}
+.vsw .nx{flex:0 0 auto;width:auto;margin-left:auto}.vsw .nt-fila{flex-wrap:nowrap}   /* `.nx-elige` es de ancho completo: sin esto el Sí/No se comía el rótulo */
+.vcen{display:flex;flex-direction:column;align-items:center;text-align:center}
+.vcen .nx{align-items:center}.vcen .nt-fila{justify-content:center}
+.vpres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.vpres .pick{min-width:0;padding-left:6px;padding-right:6px}
+.vnew .vmas{margin-top:8px}
+.vuna .nt-fila{flex-wrap:nowrap;gap:6px}.vuna .pick{flex:1 1 auto;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}   /* las opciones de cuórum / mayoría, en UNA fila (sin «pisos») */
 .vfal summary{cursor:pointer;color:var(--ink2);font-size:12.5px;margin:6px 0}
+/* 26/11 (vottoque, Daniel: «No; sólo el botón «Votar» siempre visible» · «un sobre flow solaris con destellos y se envie al cielo»): el pie con «Votar»
+   pegado abajo (con muchas opciones no se pierde) y el sobre que sube al votar (`votSobre`). ⛔ Menos de 1,5 s, y nada con «reducir movimiento». */
+.vpie{position:sticky;bottom:0;z-index:2;margin:12px 0 0;padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));background:var(--sur);box-shadow:0 -12px 12px -4px var(--sur)}
+.vsobre{position:fixed;left:50%;top:56%;width:96px;height:80px;margin:-40px 0 0 -48px;z-index:9999;pointer-events:none;animation:vsobreSube 1.3s cubic-bezier(.45,0,.7,.2) forwards}
+.vsobre svg{width:100%;height:100%;overflow:visible}
+.vsobre .tapa{transform-box:fill-box;transform-origin:50% 0;animation:vsobreTapa .32s ease-out forwards}
+.vsobre .dest{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:vsobreDest .8s ease-out .12s forwards}
+.vsobre .dest.b{animation-delay:.24s}.vsobre .dest.c{animation-delay:.36s}
+@keyframes vsobreSube{0%{transform:scale(.3);opacity:0}16%{transform:scale(1.08);opacity:1}32%{transform:scale(1) translateY(0)}100%{transform:scale(.5) translateY(-78vh) rotate(-10deg);opacity:0}}
+@keyframes vsobreTapa{from{transform:scaleY(-1)}to{transform:scaleY(1)}}
+@keyframes vsobreDest{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.vsobre{display:none}}
+/* 26/11 (vottoque): el frasco de la general en directo (`_votFrascoHTML_`): los sobres que llegan caen y rebotan. Quietos con «reducir movimiento». */
+.vfrasco{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px}
+.vfrasco svg{width:180px;max-width:60%;height:auto;overflow:visible}
+.vfrasco .vfn{font-size:13px;color:var(--ink2)}.vfrasco .vfn b{color:var(--ink);font-size:18px}
+/* 28/11: el frasco es una simulación (`_votFrascoTick_` en comun.js), sin animación de CSS */
 
 /* ═══ 17/11 (refutar68) · TABLETA Y VENTANA ESTRECHA ═══════════════════════════════════════════════════════════════════════════════
    Medido a 600, 768 y 820 px: con la barra lateral fija (238) el contenido se quedaba en 330-580 px, la cabecera («Actúas como» + nombre + ⋮)
@@ -1097,3 +1154,88 @@ main>.pan:has(.tw),main>div>.pan:has(.tw){max-width:1280px}
   .actua{padding-left:20px}
   .actua button{padding:5px 6px;font-size:8.5px}
 }
+
+/* 28/11 · «REDACTAR CON SOLARIA»: CENTRADO, MÁS GRANDE Y A TODO EL ANCHO. 🗣️ Daniel: *«los botones de redactar con SolarIA, cuando dejas media pantalla libre, yo los centraría y los haría más
+   grandes y le pondría texto un poco más grande, símbolo un pelín más grande. Ocuparía el ancho entero de la pantalla, si están solos en su fila»*. `.sol-ia` (`_solIAHTML_`) es justo eso:
+   el botón solo en su fila, bajo la caja de texto. Los que van dentro de una barra de herramientas (Nueva tarea) no pasan por ahí y no cambian. */
+.sol-ia>.sol-btn{display:flex;width:100%;justify-content:center;gap:9px;font-size:15px;font-weight:600;min-height:48px}
+.sol-ia>.sol-btn svg{width:1.25em;height:1.25em}
+/* 28/11 (v5-06): el botón NO pisa el marco de arriba (iba pegado a su borde) y el de grabar audio comparte su ancho. */
+.sol-ia>.sol-mic{display:flex;width:100%;justify-content:center;gap:9px;font-size:15px;font-weight:600;min-height:48px}
+.sol-ia>.sol-mic svg{width:1.25em;height:1.25em}
+.sol-ia>.anot-c~.sol-btn,.sol-ia>.anot-c~.sol-mic{margin-top:10px}
+.sol-ia>.sol-mic~.sol-btn{margin-top:8px}
+
+/* 28/11 (convocar, v6-02): «Marcar días» (calendario GRANDE, a todo el ancho, arrastrable) y la duración con toques. */
+.nx-dur{flex-direction:row;align-items:center;gap:5px;flex-wrap:wrap}
+.nx-dur .nx-val{min-width:84px}
+.nx-dias{display:flex;width:100%}
+.nx-dsum{display:flex;flex-wrap:wrap;gap:4px 6px;font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ink2)}
+.nx-dsum:empty{display:none}
+.nx-dn{color:var(--ink);font-weight:600}
+.nx-dd{white-space:nowrap}
+.nx-dcal{display:block;width:100%}
+.nx-dcal[hidden]{display:none}
+.nx-dcal .nt-cal{width:100%;box-sizing:border-box;padding:12px}
+.nx-dcal .nt-calh{font-size:15px;margin-bottom:10px}
+.nx-dcal .nt-calg{touch-action:none;gap:4px;user-select:none;-webkit-user-select:none}
+.nx-dcal .nt-d{min-height:44px;font-size:15px;padding:0;touch-action:none}
+.nx-dcal .nt-d.hoy,.nt-d.hoy{border-color:var(--ink2);font-weight:700;text-decoration:underline}
+.nx-dcal .nx-dok{margin-top:10px}
+.nt-d.reu{border-color:rgba(228,30,37,.55);color:var(--ink)}
+.nt-d.reu.on{border-color:var(--red)}
+/* «Establecer límite»: el calendario se abre EN EL FLUJO (no flota encima del resto del formulario) y a todo el ancho; los días de la reunión (`.reu`) y HOY se ven. */
+.nx[data-rotulo]{display:flex;width:100%}
+.nx[data-rotulo] .nx-cal{position:static;margin-top:6px;box-shadow:none;width:100%}
+.nx[data-rotulo] .nt-cal{width:100%;box-sizing:border-box;padding:12px}
+.nx[data-rotulo] .nt-d{min-height:44px;font-size:15px;padding:0}
+/* En el ordenador el calendario grande y las filas con interruptor no se estiran a todo el panel (1000 px): se quedan en una columna legible. */
+.nx-dcal,.nx[data-rotulo] .nx-cal{max-width:460px}
+#cvMin .vsw,#cvControlCampo .vsw{max-width:520px}
+
+/* 28/11 (reuniones2b): la ruedita de justificar, la misma de `movil.css` (`.aroJ`, `_aroHTML_` de comun.js): se llena con lo escrito y se pone verde al llegar al mínimo */
+.justfila{display:flex;align-items:center;gap:11px}
+.aroJ{position:relative;width:38px;height:38px;flex:none}
+.aroJ svg{width:38px;height:38px;transform:rotate(-90deg)}
+.aroJ .f{fill:none;stroke:var(--sur2);stroke-width:3.4}
+.aroJ .p{fill:none;stroke:var(--warn);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .34s ease,stroke .3s linear}
+.aroJ.ok .p{stroke:var(--ok)}
+.aroJ .n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:9.5px;color:var(--ink3)}
+.aroJ.ok .n{color:var(--ok)}
+.justfila .tx{font-size:12px;color:var(--ink3);line-height:1.45}
+.justfila .tx b{color:var(--ink2)}
+
+/* 28/11 (reuficha) · «Seleccionar fecha» (v6-05 @1:44, Daniel: *«le das al botón, te abre un calendario, pones el día y en vez de poner debajo 29 del 11 de 2026, aparecería a la derecha […] con letra un poquito más grande»*):
+   el botón y la fecha elegida en UNA fila, la fecha a su derecha y algo mayor. Y el calendario de «Añadir días» (v6-10): el plazo y los días ya ofrecidos se ven aunque no se puedan tocar. */
+.nx-fecha[data-sinatajos]{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.nx-fecha[data-sinatajos] .nx-fval{font-size:16px;color:var(--ink);font-weight:600}
+.nt-d.lim{border-color:var(--warn);color:var(--warn)}
+.nx-leyd{display:flex;gap:14px;flex-wrap:wrap;margin:9px 2px 0;font-size:11px;color:var(--ink3)}
+.nx-leyd i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--line2);margin-right:5px;vertical-align:-1px}
+.nx-leyd i.reu{border-color:rgba(228,30,37,.55)}.nx-leyd i.lim{border-color:var(--warn)}.nx-leyd i.hoy{border-color:var(--ink2)}
+
+/* 28/11 (reuficha, v6-02 @1:44, Daniel: *«que ocupe la fila entera. Que no anden ahí en como divs»*): «Tamaño de slot» y «Dura la reunión», cada uno en su fila ENTERA, como «Visión de disponibilidad»:
+   las opciones se reparten el ancho; la duración lleva sus pasos a los lados y el valor en medio. */
+.fullrow .nx{display:flex;width:100%;max-width:100%}
+.fullrow .nx-elige .nt-fila{width:100%;flex-wrap:nowrap}
+.fullrow .nx-elige .pick{flex:1 1 0;min-width:0;justify-content:center;text-align:center}
+.fullrow .nx-dur{flex-direction:row;align-items:stretch;gap:6px}
+.fullrow .nx-dur .nx-val{flex:1 1 auto;display:flex;align-items:center;justify-content:center}
+.fullrow .nx-dur .btn.sm{flex:0 0 auto;min-width:44px}
+
+/* 28/11 (v6-06, v6-12): «Copiar enlace» ya no es un botón con texto: un icono de compartir discreto (`_copiarEnlaceBtn_`, comun.js). */
+.btn-share{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;background:none;color:var(--ink3);border-radius:8px;cursor:pointer;vertical-align:middle}
+.btn-share:hover,.btn-share:focus-visible{color:var(--red2)}
+.btn-share svg{display:block;width:16px;height:16px}
+/* 29/11 (Daniel: «El botón de compartir muévelo a la esquina superior derecha justo en el borde (sin tocar)»): el icono va POSICIONADO en la esquina de su tarjeta
+   (panel, acordeón, ficha de documento), a 6 px de los dos bordes y sin fila propia; lo que había en esa esquina (cabecera con «Cerrar», chip, chevron) se aparta. */
+.btn-share.esq{position:absolute;top:6px;right:6px;z-index:2}
+.pan:has(>.btn-share.esq)>.ph,.acord:has(>.btn-share.esq)>.hh{padding-right:44px}
+.acord:has(>.btn-share.esq),.parte:has(>.btn-share.esq){position:relative}
+.parte:has(>.btn-share.esq)>.h{padding-right:34px}
+/* la fila de una tabla: el icono, arriba a la derecha de su celda del título (que la deja libre) */
+td.conesq{position:relative;padding-right:42px}
+
+/* 29/11 (N149): la referencia del visor, centrada en la cabecera y un pelín más baja (gemela de movil.css). */
+.doc .dh{position:relative}
+.doc .dh small{position:absolute;left:50%;top:calc(50% + 1px);transform:translate(-50%,-50%);margin:0;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
