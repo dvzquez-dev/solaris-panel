@@ -1372,10 +1372,14 @@ ul.obj li{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px}
 .sol-ia>.anot-c~.sol-btn,.sol-ia>.anot-c~.sol-mic{margin-top:10px}
 .sol-ia>.sol-mic~.sol-btn{margin-top:8px}
 
-/* 28/11 (23:05, Daniel): la TARJETA de documento — título arriba a todo el ancho; abajo la referencia en CHAPITA gris a la izquierda (`.pil.neu.dref`, forma de la píldora de estado,
-   sin mayúsculas ni partirse) y el estado a la derecha (`.fila.fpie .pil{margin-left:auto}`; si no caben, baja el estado). Aire de 10 px sobre la fila de abajo. */
-.fila.fpie .d:has(.dref){justify-content:flex-start;margin-top:10px}
-.fila.fpie .pil.dref{margin-left:0;margin-right:auto;text-transform:none;letter-spacing:.02em;font-size:11px;white-space:nowrap;flex:none}
+/* 30/11 (v5-01 @14,6, Daniel): la TARJETA de documento — título y datos a la izquierda; a la DERECHA una columna con la referencia (mono, sin mayúsculas ni partirse) ARRIBA y,
+   debajo, la píldora de estado con el `›`. (Sustituye a la chapita abajo a la izquierda del 28/11, 23:05: Daniel pidió la referencia «arriba a la derecha, encima de aprobado/revisión».) */
+.fila.fdoc{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px 11px}
+.fila.fdoc .a{flex:1 1 0;min-width:0}
+.fila.fdoc .d.dcol{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;white-space:nowrap}
+.fila.fdoc .dref{font-size:11px;letter-spacing:.02em;color:var(--ink3);text-transform:none}
+.fila.fdoc .dst{display:flex;align-items:center;gap:6px}
+.fila.fdoc .pil{flex:none;white-space:nowrap}
 
 /* 28/11 (v5-03, 10,5 s): las píldoras de la ficha de un documento ocupan de izquierda a derecha, repartidas; y la referencia del visor, en la línea de «El documento». */
 .dpils{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
