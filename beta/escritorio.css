@@ -1393,3 +1393,105 @@ td.conesq{position:relative;padding-right:42px}
 .cqvisor .cqvpdf{width:min(1100px,94vw);height:calc(100vh - 110px);border:0;border-radius:6px;background:#fff}
 .cqvisor .cqvtxt{width:min(1100px,94vw);max-height:calc(100vh - 110px);overflow:auto;margin:0;padding:14px 16px;background:#0A0909;border:1px solid var(--line);
   border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+/* 02/12 · EL HILO: los pasos en GRUPOS plegados («12 pasos · chat.py +348 −23»), cada paso con su detalle (el diff coloreado, el comando y lo que
+   devolvió), el grupo en curso con su último paso, y «Ver lo anterior» arriba. LA CAMPANITA: en la barra de arriba, globo rojo y su panel. */
+.cqgrupo{width:min(760px,92%);border:1px solid var(--line);border-radius:10px;background:#0E0D0D}
+.cqgrupo.vivo{border-color:var(--line2)}
+.cqgcab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;background:none;border:0;color:var(--ink2);font:inherit;font-size:12px;
+  padding:7px 11px;cursor:pointer;text-align:left}
+.cqgcab:hover{color:var(--ink)}
+.cqgflecha{width:10px;color:var(--ink3)}
+.cqgnum{font-weight:600}
+.cqgfich{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.cqgmm{font-family:var(--mono);font-size:11px;white-space:nowrap}
+.cqgmm .mas{color:#4caf7a}.cqgmm .menos{color:var(--red2)}
+.cqgitems{border-top:1px solid var(--line);padding:5px 8px 7px;display:flex;flex-direction:column;gap:2px}
+.cqgitems.ult{opacity:.85}
+.cqgl{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:0;border-radius:6px;color:var(--ink);font:inherit;font-size:12px;
+  padding:4px 6px;cursor:pointer;text-align:left;min-width:0}
+.cqgl:hover{background:var(--sur2)}
+.cqgl.err .cqgn{color:var(--red2)}
+.cqgl.curso .cqgn::after{content:" …"}
+.cqgn{flex:none;font-family:var(--mono);font-size:11px;color:var(--ink2);font-weight:600;min-width:52px}
+.cqgt{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqgdet{margin:3px 0 6px 6px;display:flex;flex-direction:column;gap:5px}
+.cqgpre,.cqgdiff{margin:0;max-height:420px;overflow:auto;scrollbar-width:thin;background:#0A0909;border:1px solid var(--line);border-radius:7px;
+  padding:8px 10px;font-family:var(--mono);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.cqgpre.res{color:var(--ink2)}.cqgpre.err{color:var(--red2)}
+.cqgdiff{white-space:pre}
+.cqgdiff .a{color:#6fd39a;background:rgba(76,175,122,.10);display:inline-block;min-width:100%}
+.cqgdiff .q{color:#ff8a8f;background:rgba(228,30,37,.10);display:inline-block;min-width:100%}
+.cqgdiff .h{color:var(--ink3)}
+.cqgcurso{font-size:11.5px;color:var(--ink3);padding-left:4px}
+.cqgtx{font-size:12.5px;color:var(--ink2);padding:3px 6px;font-style:italic}
+.cqgtx>:last-child{margin-bottom:0}
+.cqantes{align-self:center;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink2);font:inherit;font-size:11.5px;padding:4px 12px;cursor:pointer}
+.cqcamp{position:relative;background:none;border:1px solid var(--line);border-radius:9px;color:var(--ink2);width:32px;height:32px;cursor:pointer;
+  margin-left:10px;font-size:15px;display:grid;place-items:center}
+.cqcamp:hover,.cqcamp.on{color:var(--ink);border-color:var(--line2)}
+.cqglobo{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;
+  font-weight:700;line-height:17px;padding:0 4px;text-align:center;font-family:var(--mono)}
+.cqcamppan{position:fixed;top:60px;right:18px;width:min(560px,92vw);max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin;z-index:950;
+  background:#141212;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.cqcamppan .cqsubs{border:0;margin:0}
+.cqcampvacio{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
+/* 02/12 · AL MARGEN (/btw) y los DELEGADOS: las preguntas y respuestas al margen, con borde punteado y su marca; un paso `Agent` como
+   «Delegado · desc · N pasos» que se abre en SU hilo (sus pasos, con sangría) y su informe. */
+.cqm.cqmargen{border-style:dashed;background:rgba(63,158,214,.07);border-color:rgba(63,158,214,.35)}
+.cqcola.mg{color:#7cc0e8;border-color:rgba(63,158,214,.45)}
+.cqmargenesp{color:#7cc0e8}
+.cqdeleg>.cqgl .cqgn{color:#7cc0e8}
+.cqgnd{flex:none;font-size:11px;color:var(--ink3)}
+.cqdelegdet{border-left:2px solid rgba(63,158,214,.35);padding-left:8px}
+.cqdelegdet .cqgitems{border-top:0;padding:2px 0}
+.cqdelegenc summary{cursor:pointer;font-size:11.5px;color:var(--ink3)}
+.cqdeleginf{font-size:12.5px;background:var(--sur2);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.cqdeleginf>:last-child{margin-bottom:0}
+/* 02/12 · COMPACTAR: el botón a la derecha de la cabecera, su cuadro de «qué conservar», y los avisos del ejecutor como línea discreta. */
+.cqcompb{margin-left:auto}
+.cqcomp{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
+.cqcomp input{width:min(320px,40vw);background:#0A0909;border:1px solid var(--line);border-radius:7px;color:var(--ink);font:inherit;font-size:12px;padding:5px 8px}
+.cqaviso{align-self:center;display:flex;gap:10px;align-items:baseline;font-size:11.5px;color:var(--ink3);border-top:1px dashed var(--line);
+  border-bottom:1px dashed var(--line);padding:4px 14px}
+.cqavts{font-family:var(--mono);font-size:10.5px}
+/* 02/12 · LOS LOOPS (el panel que sustituye a la conversación, sus tarjetas y el cuadro de crear/editar) y LA CAMPANITA PARA TODO (preguntas
+   y avisos encima de las subidas). */
+.cqloopsbtn{margin-top:6px;display:flex;align-items:center;gap:6px;justify-content:center}
+.cqloopsbtn.on{border-color:var(--red);color:var(--ink)}
+.cqloopsn{font-size:10.5px;color:var(--red2)}
+.cqloops{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.cqloopstit{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.cqloopstit b{font-size:15px}
+.cqloopstit span{font-size:11.5px;color:var(--ink3);flex:1}
+.cqloopsec{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+.cqloop{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:10px;background:var(--sur2);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.cqloop.activo{border-left-color:#4caf7a}
+.cqloop.vencido{border-left-color:var(--red)}
+.cqloopcab{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.cqloopcab b{font-size:13px}
+.cqloopest{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+.cqloop.activo .cqloopest{color:#6fd39a}.cqloop.vencido .cqloopest{color:var(--red2)}
+.cqloopcada{font-size:12px;color:var(--ink2);margin-left:auto}
+.cqlooptx{font-size:12.5px;color:var(--ink);white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cqloopmeta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink3);align-items:center}
+.cqloopconv{background:none;border:0;padding:0;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer;text-decoration:underline dotted;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqloopacc{display:flex;flex-wrap:wrap;gap:6px}
+.cqloopde{border:1px solid var(--line2);border-radius:10px;background:#0E0D0D;padding:12px;display:flex;flex-direction:column;gap:9px}
+.cqloopdtit{font-size:13px;font-weight:600}.cqloopdtit span{font-weight:400;font-size:11.5px;color:var(--ink3)}
+.cqloopde label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink2)}
+.cqloopde textarea,.cqloopde input,.cqloopde select{background:#0A0909;border:1px solid var(--line);border-radius:7px;color:var(--ink);font:inherit;font-size:12.5px;padding:6px 8px;color-scheme:dark}
+.cqloopde textarea{resize:vertical;min-height:60px}
+.cqloopdfila{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.cqloopcadaf{display:flex;gap:6px}.cqloopcadaf input{width:70px}
+.cqloopde label.cqloopchk{flex-direction:row;align-items:center;gap:6px}
+.cqcola.lp{color:var(--ink2)}
+.cqaviso.auto{color:var(--ink2)}
+.cqnotis{padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px}
+.cqnoti{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;background:var(--sur2);border:1px solid var(--line);border-left:3px solid var(--line2);
+  border-radius:9px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.cqnoti b{font-size:12.5px;font-weight:600}
+.cqnoti span{font-size:11px;color:var(--ink3)}
+.cqnoti.preg{border-left-color:var(--red)}
+.cqnoti.aviso.nuevo{border-left-color:#e0a03a}
+.cqnoti:hover{border-color:var(--line2)}
+
