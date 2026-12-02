@@ -1335,6 +1335,31 @@ td.conesq{position:relative;padding-right:42px}
 .cqplb::before{content:"";border:4px solid transparent;border-left:5px solid currentColor;border-right:0;transition:transform .12s}
 .cqplb[aria-expanded="true"]::before{transform:rotate(90deg)}
 .cqplb:hover{color:var(--ink);border-color:var(--line2)}
+/* 02/12 · LAS SUBIDAS (franja arriba de la conversación, sólo si hay alguna viva o de hoy). La raya de la izquierda dice el estado:
+   roja la que espera a Daniel, verde la hecha, rojo claro la que falló. Se desplaza ella sola y nunca pasa de casi media altura. */
+.cqsubs{flex:0 1 auto;max-height:46%;overflow-y:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);padding:10px 14px;
+  display:flex;flex-direction:column;gap:8px}
+.cqsubtit{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.cqsubtit span{color:var(--red2);letter-spacing:.02em;text-transform:none;margin-left:6px}
+.cqsub{border:1px solid var(--line);border-left:2px solid var(--line2);border-radius:0 9px 9px 0;padding:8px 11px;background:var(--sur2);
+  display:flex;flex-direction:column;gap:5px}
+.cqsub.pend{border-left-color:var(--red)}
+.cqsub.fallo,.cqsub.no_valida{border-left-color:var(--red2)}
+.cqsub.hecha{border-left-color:var(--ok)}
+.cqsubcab{display:flex;gap:10px;align-items:baseline;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cqsubcab b{color:var(--ink);font-size:12px;font-weight:600}
+.cqsubcab span:last-child{margin-left:auto}
+.cqsubest{color:var(--ink2)}
+.cqsubmot{font-size:12.5px;color:var(--ink);line-height:1.45;word-break:break-word}
+.cqsubcom{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--ink2)}
+.cqsubcom code{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-right:8px}
+.cqsubmas,.cqsubpie,.cqsubnota{font-size:11px;color:var(--ink3)}
+.cqsub.fallo .cqsubnota,.cqsub.no_valida .cqsubnota{color:var(--red2)}
+.cqsubacc{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.cqsubacc input{width:150px;background:#0A0909;border:1px solid var(--line);border-radius:7px;color:var(--ink);font:inherit;font-size:11.5px;
+  padding:5px 8px;outline:none}
+.cqsubacc input:focus{border-color:var(--line2)}
+.cqsubacc input::placeholder{color:var(--ink3)}
 /* ⛔ 02/12 (medido al montar el chat con el arquitecto): EL MENÚ ⋮ NO ESCONDÍA NADA. Sus botones llevan `style="display:block"` en línea, que
    gana al `[hidden]{display:none}` del navegador: `hidden` quedaba en `true` y el botón SE VEÍA. Buzón, Cierre mensual, Novedades y
    Automatismos salían a todo el que abría el menú (luego el servidor decía que no). Con `!important`, `hidden` vuelve a esconder. */
