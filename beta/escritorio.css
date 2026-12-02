@@ -1364,3 +1364,32 @@ td.conesq{position:relative;padding-right:42px}
    gana al `[hidden]{display:none}` del navegador: `hidden` quedaba en `true` y el botón SE VEÍA. Buzón, Cierre mensual, Novedades y
    Automatismos salían a todo el que abría el menú (luego el servidor decía que no). Con `!important`, `hidden` vuelve a esconder. */
 #menuE [hidden]{display:none!important}
+/* 02/12 · LA COLA, EL DICTADO Y PROGRAMAR: lo que el arquitecto aún no ha recibido, atenuado y con su marca («en cola», «programado · …»);
+   encima de la caja, la fila de herramientas (`.cqherr`: «Grabar audio» y «Programar», que se abre con su fecha y hora). */
+.cqm.cqpend{opacity:.72;border-style:dashed}
+.cqcola{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);
+  border:1px solid var(--line2);border-radius:5px;padding:1px 6px;display:inline-flex;align-items:center;gap:5px}
+.cqcola.prog{color:var(--ink)}
+.cqherr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px 0}
+.cqchips+.cqherr{border-top:0}
+.cqherr+.cqcaja{border-top:0}
+.cqprog{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.cqprog input{background:#0A0909;border:1px solid var(--line);border-radius:7px;color:var(--ink);font:inherit;font-size:12px;padding:4px 7px;color-scheme:dark}
+/* 02/12 · EN VIVO: los intermedios (lo que dice entre herramientas), la salida de cada comando en la terminal, la caja que crece y se
+   desplaza, «Borrar»/«Deshacer», los adjuntos que se ven antes de enviar y el visor de PDF/texto. */
+.cqm.cqinter{background:none;border-style:dashed;padding:7px 12px 8px}
+.cqm.cqinter .cqtxt{font-size:12.5px;color:var(--ink2)}
+.cqvivo .cqterm{max-height:min(55vh,560px)}
+.cqtl.res .cqth{color:var(--ink3);text-align:right}
+.cqtl.res .cqtd{color:var(--ink2);max-height:9.5em;overflow:hidden}
+.cqtl.err .cqtd{color:var(--red2)}
+.cqcaja textarea{max-height:40vh;overflow-y:auto;overscroll-behavior:contain}
+.cqborrar{flex:none;align-self:center;width:28px;height:28px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:7px;
+  color:var(--ink3);cursor:pointer;font-size:12px}
+.cqborrar:hover{color:var(--ink);border-color:var(--line2)}
+.cqborrar[hidden]{display:none}
+.cqdeshacer{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.cqver{display:inline-flex;align-items:center;gap:7px;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:zoom-in}
+.cqvisor .cqvpdf{width:min(1100px,94vw);height:calc(100vh - 110px);border:0;border-radius:6px;background:#fff}
+.cqvisor .cqvtxt{width:min(1100px,94vw);max-height:calc(100vh - 110px);overflow:auto;margin:0;padding:14px 16px;background:#0A0909;border:1px solid var(--line);
+  border-radius:8px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
