@@ -1239,3 +1239,49 @@ td.conesq{position:relative;padding-right:42px}
 /* 29/11 (N149): la referencia del visor, centrada en la cabecera y un pelín más baja (gemela de movil.css). */
 .doc .dh{position:relative}
 .doc .dh small{position:absolute;left:50%;top:calc(50% + 1px);transform:translate(-50%,-50%);margin:0;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+
+/* ═══ 02/12 · CHAT CON EL ARQUITECTO (`arquitecto.escritorio.js`) ═══════════════════════════════════════════════
+   La lista a la izquierda, la conversación a la derecha y la caja abajo. Lo elegido, con la raya roja (sin tick).
+   Los mensajes de Daniel, con un velo rojo; los del arquitecto, sobre el gris de la superficie. El alto lo da la
+   ventana: el hilo es lo único que se desplaza. */
+.chatarq{display:grid;grid-template-columns:270px minmax(0,1fr);gap:13px;height:100%;min-height:420px}
+.cqlista,.cqconv{background:var(--sur);border:1px solid var(--line);border-radius:var(--r);min-height:0}
+.cqlista{display:flex;flex-direction:column;gap:9px;padding:10px}
+.cqitems{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:3px}
+.cqitem{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;
+  border-radius:0 8px 8px 0;padding:9px 10px;color:var(--ink2);font:inherit;cursor:pointer}
+.cqitem:hover{background:var(--sur2)}
+.cqitem.on{border-left-color:var(--red);background:var(--sur2);color:var(--ink)}
+.cqprim{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.cqmeta{display:flex;gap:8px;font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cqespera{color:var(--red2)}
+.cqconv{display:flex;flex-direction:column;overflow:hidden}
+.cqhilo{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.cqm{max-width:min(760px,82%);border:1px solid var(--line);border-radius:12px;padding:9px 13px 10px;background:var(--sur2)}
+.cqm.cqyo{margin-left:auto;background:rgba(228,30,37,.10);border-color:rgba(228,30,37,.30)}
+.cqquien{display:flex;gap:9px;align-items:baseline;font-size:10.5px;color:var(--ink3);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.cqquien b{color:var(--ink2);font-weight:600;letter-spacing:.02em}
+.cqtxt{font-size:13px;line-height:1.55;color:var(--ink);word-break:break-word}
+.cqtxt.mdoc{color:var(--ink)}
+.cqtxt.mdoc>:last-child{margin-bottom:0}
+.mdoc ol{margin:0 0 11px;padding-left:20px}
+.mdoc pre{margin:0 0 10px;padding:10px 12px;background:#0A0909;border:1px solid var(--line);border-radius:8px;overflow-x:auto;scrollbar-width:thin}
+.mdoc pre code{background:none;border:0;padding:0;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre}
+.cqest{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:8px;padding-left:2px}
+.cqest.err{color:var(--red2)}
+.cqpuntos{display:inline-flex;gap:3px}
+.cqpuntos i{width:5px;height:5px;border-radius:50%;background:var(--red);animation:cqlate 1.1s infinite ease-in-out}
+.cqpuntos i:nth-child(2){animation-delay:.18s}.cqpuntos i:nth-child(3){animation-delay:.36s}
+@keyframes cqlate{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){ .cqpuntos i{animation:none;opacity:.7} }
+.cqcaja{display:flex;gap:9px;align-items:flex-end;border-top:1px solid var(--line);padding:10px 12px}
+.cqcaja textarea{flex:1;min-height:42px;max-height:220px;resize:none;background:#0A0909;border:1px solid var(--line);border-radius:9px;
+  color:var(--ink);font:inherit;font-size:13px;line-height:1.5;padding:9px 11px;outline:none}
+.cqcaja textarea:focus{border-color:var(--line2)}
+.cqcaja textarea::placeholder{color:var(--ink3)}
+.cqvacio{margin:auto;padding:22px 14px;text-align:center;color:var(--ink3);font-size:12.5px}
+@media screen and (max-width:860px){ .chatarq{grid-template-columns:1fr;height:auto} .cqlista{max-height:220px} .cqhilo{min-height:340px} }
+/* ⛔ 02/12 (medido al montar el chat con el arquitecto): EL MENÚ ⋮ NO ESCONDÍA NADA. Sus botones llevan `style="display:block"` en línea, que
+   gana al `[hidden]{display:none}` del navegador: `hidden` quedaba en `true` y el botón SE VEÍA. Buzón, Cierre mensual, Novedades y
+   Automatismos salían a todo el que abría el menú (luego el servidor decía que no). Con `!important`, `hidden` vuelve a esconder. */
+#menuE [hidden]{display:none!important}
