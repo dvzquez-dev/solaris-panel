@@ -1280,7 +1280,61 @@ td.conesq{position:relative;padding-right:42px}
 .cqcaja textarea:focus{border-color:var(--line2)}
 .cqcaja textarea::placeholder{color:var(--ink3)}
 .cqvacio{margin:auto;padding:22px 14px;text-align:center;color:var(--ink3);font-size:12.5px}
+/* 02/12 · LOS ADJUNTOS. El clip a la izquierda de la caja; los de la caja, chips con su ✕ encima de ella; en el hilo, las imágenes en
+   miniatura (grandes al pulsar, `.cqvisor`) y lo demás en chip con nombre y tamaño. Arrastrando ficheros, la conversación se marca. */
+.cqclip{flex:none;width:38px;height:42px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:9px;
+  color:var(--ink2);font-size:18px;cursor:pointer}
+.cqclip:hover{color:var(--ink);border-color:var(--line2)}
+.cqclip:disabled{opacity:.45;cursor:default}
+.cqchips{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid var(--line);padding:9px 12px 0}
+.cqchips+.cqcaja{border-top:0}
+.cqchip{display:inline-flex;align-items:center;gap:7px;max-width:280px;background:var(--sur2);border:1px solid var(--line);border-radius:8px;
+  padding:4px 4px 4px 7px;font-size:12px;color:var(--ink)}
+.cqchip img{width:26px;height:26px;object-fit:cover;border-radius:4px;flex:none}
+.cqchip svg,.cqfich svg{color:var(--ink3)}
+.cqfnom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cqchip small,.cqfich small{color:var(--ink3);font-size:10.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cqquitar{flex:none;display:grid;place-items:center;width:22px;height:22px;background:none;border:0;border-radius:5px;color:var(--ink3);cursor:pointer;font-size:13px}
+.cqquitar:hover{background:rgba(228,30,37,.14);color:var(--ink)}
+.cqadjm{display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px;margin-top:7px}
+.cqm .cqquien+.cqadjm{margin-top:2px}
+.cqmini{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0A0909;cursor:zoom-in;line-height:0}
+.cqmini img{display:block;max-width:220px;max-height:160px;object-fit:contain}
+.cqmcarga{display:block;padding:22px 14px;line-height:1.3;font-size:11.5px;color:var(--ink3);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqfich{display:inline-flex;align-items:center;gap:7px;max-width:300px;background:var(--sur);border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+.cqfich:hover{border-color:var(--line2)}
+.cqconv.cqsoltar{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.cqvisor{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px}
+.cqvisor img{max-width:min(1400px,94vw);max-height:calc(100vh - 110px);object-fit:contain;border-radius:6px}
+.cqvpie{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2)}
+.cqvpie span{max-width:50vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media screen and (max-width:860px){ .chatarq{grid-template-columns:1fr;height:auto} .cqlista{max-height:220px} .cqhilo{min-height:340px} }
+/* 02/12 · LA TERMINAL: los ajustes de la conversación en su cabecera (chips `.pick`, lo elegido en rojo), lo que va haciendo mientras piensa
+   (`.cqvivo` + `.cqterm`, monoespaciada, altura tope y lo último abajo) y, al acabar, esos pasos plegados encima de su respuesta (`.cqpleg`). */
+.cqcab{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;border-bottom:1px solid var(--line);padding:8px 12px}
+.cqaj{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.cqajg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px}
+.cqajt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-right:3px}
+.cqaj .pick{font-size:11.5px;padding:4px 10px}
+.cqaj .pick:disabled{opacity:.55;cursor:default}
+.cqajdef,.cqajnota{font-size:11px;color:var(--ink3)}
+.cqvivo{display:flex;flex-direction:column;gap:7px;width:min(760px,92%)}
+.cqvcab{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);padding-left:2px}
+.cqvcab .cqparar{margin-left:6px}
+.cqterm{font-family:var(--mono);font-size:11.5px;line-height:1.55;background:#0A0909;border:1px solid var(--line);border-radius:8px;padding:8px 11px;
+  max-height:280px;overflow-y:auto;scrollbar-width:thin}
+.cqtl{display:flex;gap:12px;min-width:0}
+.cqth{flex:none;width:64px;color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqtd{flex:1;min-width:0;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cqtl.tx .cqth::before{content:"·";color:var(--ink3)}
+.cqtl.tx .cqtd{color:var(--ink3)}
+.cqpleg{display:flex;flex-direction:column;gap:6px;width:min(760px,82%)}
+.cqplb{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;
+  font-family:var(--mono);font-size:11px;color:var(--ink3);cursor:pointer}
+.cqplb::before{content:"";border:4px solid transparent;border-left:5px solid currentColor;border-right:0;transition:transform .12s}
+.cqplb[aria-expanded="true"]::before{transform:rotate(90deg)}
+.cqplb:hover{color:var(--ink);border-color:var(--line2)}
 /* ⛔ 02/12 (medido al montar el chat con el arquitecto): EL MENÚ ⋮ NO ESCONDÍA NADA. Sus botones llevan `style="display:block"` en línea, que
    gana al `[hidden]{display:none}` del navegador: `hidden` quedaba en `true` y el botón SE VEÍA. Buzón, Cierre mensual, Novedades y
    Automatismos salían a todo el que abría el menú (luego el servidor decía que no). Con `!important`, `hidden` vuelve a esconder. */

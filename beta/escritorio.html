@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#0C0B0B">
 <script src="https://accounts.google.com/gsi/client" async></script>
 <title>Solaris · Puente de mando</title>
-<link rel="stylesheet" href="escritorio.css?v=cdba138">
+<link rel="stylesheet" href="escritorio.css?v=a3f567c">
 </head>
 <body>
 
@@ -117,7 +117,7 @@
          bajo el marco (medido en Chromium, scrollHeight 2290 en una ventana de 900). Nadie la usaba:
          la barra del escritorio es `#viajev`, dentro del lateral, y era además un id DUPLICADO. -->
 
-<script src="comun.js?v=9f8f553"></script>
+<script src="comun.js?v=183cbda"></script>
 <script src="notis.escritorio.js?v=ccfeaa4"></script>
 <script src="cierre.escritorio.js?v=0a73249"></script>
 <script src="turnos.escritorio.js?v=d17a4c4"></script>
@@ -129,7 +129,7 @@
 <script src="equipo.escritorio.js?v=38f6581"></script>
 <script src="tareas.escritorio.js?v=bb70969"></script>
 <script src="directo.escritorio.js?v=24b1dbb"></script>
-<script src="arquitecto.escritorio.js?v=e321435"></script>
+<script src="arquitecto.escritorio.js?v=aed06d6"></script>
 <script>
 /* Sin IIFE, igual que app.html: sus funciones son globales y eso es lo que
    permite portarlas en los dos sentidos y probarlas desde la consola. */
@@ -290,7 +290,11 @@ var api={
   /* 02/12: el chat con el arquitecto (`arquitecto.escritorio.js`; servidor `chat_arquitecto.py`, sólo mini PC y sólo Daniel). */
   listarChatArquitecto: function(){ return api._post({action:"listarChatArquitecto"}); },
   leerChatArquitecto:   function(c){ return api._post({action:"leerChatArquitecto",conv:c}); },
-  enviarChatArquitecto: function(c,t){ var b={action:"enviarChatArquitecto",texto:t}; if(c) b.conv=c; return api._post(b); },
+  enviarChatArquitecto: function(c,t,adj,aj){ var b={action:"enviarChatArquitecto",texto:t}; if(c) b.conv=c; if(adj && adj.length) b.adjuntos=adj; if(!c && aj) b.ajustes=aj; return api._post(b); },
+  ajustesChatArquitecto: function(c,aj){ return api._post({action:"ajustesChatArquitecto",conv:c,ajustes:aj}); },
+  pararChatArquitecto:  function(c){ return api._post({action:"pararChatArquitecto",conv:c}); },
+  subirAdjuntoChat:     function(ses,p,n,nombre,datos){ return api._post({action:"subirAdjuntoChat",sesion:ses,parte:p,partes:n,nombre:nombre,datos:datos}); },
+  leerAdjuntoChat:      function(c,ruta,p){ return api._post({action:"leerAdjuntoChat",conv:c,ruta:ruta,parte:p||0}); },
   getVotacion:     function(id){ return api._post({action:"getVotacion",id:id}); },
   votCrear:    function(v){ return api._post(Object.assign({action:"votCrear"},v)); },
   votVotar:    function(id,r){ return api._post({action:"votVotar",id:id,respuestas:r}); },
@@ -1077,6 +1081,18 @@ var DIRECTO={sonados:[], eventos:[], cursor:null, cuenta:{}, vistos:{}, reloj:nu
 V.aviso={g:'Operación',t:'Mandar aviso',f:function(){ return _puedeMandarAviso_() ? _avisoHTML_('btn sm') : '<div class="mtit">Mandar aviso</div><p class="rnota" data-est="nopuede">Solo lo mandan la tríada y quienes coordinan (a su gente).</p>'; }};
 /* 02/12: el chat con el arquitecto. Su estado vive aquí (los módulos sólo declaran funciones); `CHAT_ARQ_CADA_MS` = el sondeo. */
 var CHAT_ARQ={convs:null, err:null, sel:null, det:null, detErr:null, enviando:false, nueva:false, borrador:'', cur:null, reloj:null}, CHAT_ARQ_CADA_MS=3000;
+/* 02/12: los adjuntos. `adj` = los de la caja (aún sin subir) · `urls` = las imágenes ya bajadas (`blob:`), por `<conv>|<ruta>` · `bajando` = las que
+   se están bajando (o fallaron: no se reintenta en bucle) · `subiendo` = el texto del botón mientras suben. Los topes son ESPEJO de
+   `chat_arquitecto.MAX_ADJUNTOS` / `MAX_BYTES_ADJ` (el servidor es quien manda; el banco del servidor mira que coincidan). */
+Object.assign(CHAT_ARQ, {adj:[], adjN:0, urls:{}, bajando:{}, subiendo:''});
+var CHAT_ARQ_MAX_ADJ=5, CHAT_ARQ_MAX_BYTES=20*1024*1024;
+/* 02/12: la terminal. `aj` = los ajustes elegidos para la PRÓXIMA conversación nueva (se quedan para la siguiente) · `pasosAb` = los pasos
+   plegados que están abiertos, por `<conv>|<id de la respuesta>`. Las listas son ESPEJO de `chat_arquitecto.MODELOS` / `ESFUERZOS` (el banco
+   del servidor mira que coincidan); la etiqueta es lo que se lee. Sin `ajustes.json`, el ejecutor piensa con Opus y su esfuerzo por defecto. */
+var CHAT_ARQ_AJ_DEF={modelo:'opus', esfuerzo:'high'};
+Object.assign(CHAT_ARQ, {aj:Object.assign({}, CHAT_ARQ_AJ_DEF), pasosAb:{}, guardandoAj:false});
+var CHAT_ARQ_MODELOS=[['opus','Opus'],['sonnet','Sonnet'],['haiku','Haiku'],['fable','Fable']],
+    CHAT_ARQ_ESFUERZOS=[['low','Bajo'],['medium','Medio'],['high','Alto'],['xhigh','Muy alto'],['max','Máximo']];
 V.chat={g:'Arquitecto',t:'Chat con el arquitecto',f:function(){ return _chatArqHTML_(); }};
 V.directo={g:'Operación',t:'En directo',f:function(){ return _puedeVerDirecto_() ? _directoHTML_() : '<div class="mtit">En directo</div><p class="rnota" data-est="nopuede">Solo para el director.</p>'; }};
 
@@ -3977,7 +3993,7 @@ function colocarEstrella(animar){
    Existe porque el 27/07 se perdieron dos rondas depurando builds distintos: Pages manda
    `max-age=600`, asi que una recarga normal no pregunta en 10 minutos y no habia forma
    de saber si dos personas miraban el mismo codigo. */
-var BUILD='d0edc8f';
+var BUILD='780e9b9';
 function _pintarPie_(){
   var t=document.getElementById('pieTemp'), c=document.getElementById('pieCon');
   /* La temporada Y la version del fichero. Lo segundo porque Pages cachea el HTML 10 min y
