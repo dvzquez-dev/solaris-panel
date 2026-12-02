@@ -1494,4 +1494,6 @@ td.conesq{position:relative;padding-right:42px}
 .cqnoti.preg{border-left-color:var(--red)}
 .cqnoti.aviso.nuevo{border-left-color:#e0a03a}
 .cqnoti:hover{border-color:var(--line2)}
-
+/* 02/12 · «Cancelar» en un mensaje que aún no le ha llegado. */
+.cqcanc{margin-left:6px;background:none;border:1px solid var(--line2);border-radius:5px;color:var(--ink2);font:inherit;font-size:10.5px;padding:1px 7px;cursor:pointer}
+.cqcanc:hover{color:var(--ink);border-color:var(--red)}
