@@ -1257,6 +1257,8 @@ td.conesq{position:relative;padding-right:42px}
 .cqespera{color:var(--red2)}
 .cqconv{display:flex;flex-direction:column;overflow:hidden}
 .cqhilo{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+/* 03/12 (Daniel: «cuando le das a una conversación carga así»): con poco contenido, pegado ABAJO, junto a la caja, como un chat */
+.cqhilo>:first-child{margin-top:auto}
 .cqm{max-width:min(760px,82%);border:1px solid var(--line);border-radius:12px;padding:9px 13px 10px;background:var(--sur2)}
 .cqm.cqyo{margin-left:auto;background:rgba(228,30,37,.10);border-color:rgba(228,30,37,.30)}
 .cqquien{display:flex;gap:9px;align-items:baseline;font-size:10.5px;color:var(--ink3);margin-bottom:5px;font-variant-numeric:tabular-nums}
@@ -1540,3 +1542,23 @@ pre.cqcod .cqcopiar.ok{color:#7fd18b;border-color:#7fd18b}
 .cqdelegtit{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cqcola.ag{color:#7cc0e8;border-color:rgba(63,158,214,.45);margin-left:8px}
 .cqdelegv .cqdeleginf{margin:8px 0}
+
+/* 03/12: delegaciones colgadas de su conversación (lista) y la franja «N delegaciones en marcha» (arriba del hilo) */
+.cqsubs{display:flex;flex-direction:column;gap:1px;margin:0 0 4px 16px;border-left:1px solid var(--line)}
+.cqsub{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:0 6px 6px 0;padding:4px 8px;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer}
+.cqsub:hover{background:var(--sur2)}
+.cqsub.on{background:var(--sur2);color:var(--ink)}
+.cqsub.fin{color:var(--ink3)}
+.cqsubt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqsubm{font-size:10px;color:var(--ink3)}
+.cqsub .cqcrono{margin-left:0;padding-left:0;font-size:10.5px}
+.cqsubmas{background:none;border:0;text-align:left;color:var(--ink3);font:inherit;font-size:10.5px;padding:3px 8px;cursor:pointer}
+.cqsubmas:hover{color:var(--ink)}
+.cqfranja{border-bottom:1px solid var(--line);background:var(--sur2);flex:none}
+.cqfrcab{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:7px 18px;color:#7cc0e8;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left}
+.cqfrfl{margin-left:auto;color:var(--ink3)}
+.cqfrlista{display:flex;flex-direction:column;gap:2px;padding:0 18px 8px;max-height:200px;overflow-y:auto}
+.cqfrfila{display:flex;align-items:center;gap:10px;font-size:12px}
+.cqfrt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.cqfrmod{font-size:10.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:5px;padding:0 6px}
+.cqfrfila .cqcrono{margin-left:0;padding-left:0}
