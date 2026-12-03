@@ -1519,3 +1519,12 @@ pre.cqcod .cqcopiar.ok{color:#7fd18b;border-color:#7fd18b}
 /* 02/12 · «Cancelar» en un mensaje que aún no le ha llegado. */
 .cqcanc{margin-left:6px;background:none;border:1px solid var(--line2);border-radius:5px;color:var(--ink2);font:inherit;font-size:10.5px;padding:1px 7px;cursor:pointer}
 .cqcanc:hover{color:var(--ink);border-color:var(--red)}
+
+/* 03/12: abrir una delegación (la tarjeta, su vista y la etiqueta «para el delegado») */
+.cqdelegfila{display:flex;align-items:center;gap:6px}
+.cqdelegfila>.cqgl{flex:1;min-width:0}
+.cqabrir{flex:none}
+.cqdelegcab{gap:10px}
+.cqdelegtit{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqcola.ag{color:#7cc0e8;border-color:rgba(63,158,214,.45);margin-left:8px}
+.cqdelegv .cqdeleginf{margin:8px 0}
