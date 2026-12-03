@@ -1436,6 +1436,9 @@ td.conesq{position:relative;padding-right:42px}
 .cqcamppan{position:fixed;top:60px;right:18px;width:min(560px,92vw);max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin;z-index:950;
   background:#141212;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .cqcamppan .cqsubs{border:0;margin:0}
+/* 03/12 · la puerta, fase 2: el diff de la regla propuesta dentro de la campanita, y el aviso de que no se puede aplicar */
+.cqpuerta .cqgdiff{max-height:260px;font-size:11px}
+.cqpuerta .cqpuertaerr{color:var(--red2)}
 .cqcampvacio{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
 /* 02/12 · AL MARGEN (/btw) y los DELEGADOS: las preguntas y respuestas al margen, con borde punteado y su marca; un paso `Agent` como
    «Delegado · desc · N pasos» que se abre en SU hilo (sus pasos, con sangría) y su informe. */
@@ -1449,6 +1452,9 @@ td.conesq{position:relative;padding-right:42px}
 .cqdelegenc summary{cursor:pointer;font-size:11.5px;color:var(--ink3)}
 .cqdeleginf{font-size:12.5px;background:var(--sur2);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
 .cqdeleginf>:last-child{margin-bottom:0}
+/* 03/12: la delegación, tarjeta propia en el hilo (no dentro del grupo plegado) */
+.cqdelegcard{margin:6px 0 6px 0;max-width:92%;border:1px solid rgba(63,158,214,.35);border-radius:10px;background:rgba(63,158,214,.06);padding:4px 8px}
+.cqdelegcard>.cqgpaso>.cqgl{width:100%}
 /* 02/12 · COMPACTAR: el botón a la derecha de la cabecera, su cuadro de «qué conservar», y los avisos del ejecutor como línea discreta. */
 .cqcompb{margin-left:auto}
 .cqcomp{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
