@@ -1359,6 +1359,9 @@ ul.obj li{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px}
   #nav .tab .tl{display:none}
   #nav .tab{padding:0}
   header{padding-top:2px;padding-bottom:6px}
+  /* 06/12 (caras, recorrido 149): desde el 28/11 la línea de debajo del nombre va «una unidad por línea» (`pre-line`) y «GNC / MIEMBRO» ocupaba dos: la cabecera
+     tumbada creció de 62 a 72 px (letra al 130 %) y el cuerpo se quedó en el 66 % (refutar123, 18/11, pidió ≥ 68 %). Tumbado sobra ancho: van en UNA línea. */
+  .hquien span{white-space:normal}
 }
 
 /* 28/11 · «REDACTAR CON SOLARIA»: CENTRADO, MÁS GRANDE Y A TODO EL ANCHO. 🗣️ Daniel: *«los botones de redactar con SolarIA, cuando dejas media pantalla libre, yo los centraría y los haría más

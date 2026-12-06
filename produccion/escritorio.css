@@ -994,8 +994,12 @@ tr.tur-sel td:first-child{box-shadow:inset 2px 0 0 var(--red2)}
 .tarl table{table-layout:fixed;min-width:1000px}
 .tarl th,.tarl td{overflow:hidden;text-overflow:ellipsis}
 .tarl th:nth-child(2){width:172px}.tarl th:nth-child(3){width:150px}.tarl th:nth-child(4){width:92px}
-.tarl th:nth-child(5){width:max(130px,11em)}.tarl th:nth-child(6){width:max(150px,calc(13em + 24px))}   /* 29/11 (N034): «venció hace 100 días» en una línea */   /* refutar123: «Vence» crece con la letra (la fecha, en mono, son 10 caracteres: con el 130 % salía «16/11/2…») */.tarl th:nth-child(7){width:170px}
+.tarl th:nth-child(5){width:max(130px,11em)}.tarl th:nth-child(6){width:max(176px,calc(13em + 24px))}   /* 29/11 (N034): «venció hace 100 días» en una línea */   /* 06/12 (caras): 150 → 176 px. El `em` de aquí es el del `th` (8,5 px), no el de la celda (12,5 px): 13em+24 daba 134 y mandaba el 150; con 24 px de relleno quedaban 126 y «venció hace 2 días» en la mono de Mac/Linux mide ~136 (en Consolas ~124: en Windows no se veía) → salía «venció hace 2 d…». 176 = «venció hace 100 días» (~151) + relleno */   /* refutar123: «Vence» crece con la letra (la fecha, en mono, son 10 caracteres: con el 130 % salía «16/11/2…») */.tarl th:nth-child(7){width:170px}
 .tarl td:first-child{white-space:normal;overflow-wrap:anywhere}
+/* 06/12 (caras, recorrido 149): con la letra del sistema al 130-200 % «vence en 4 días» no cabe en una línea de ninguna columna razonable (a 820 px y 200 % haría falta
+   ~330 px y la tarea se quedaría en nada): ahí BAJA DE LÍNEA por los espacios en vez de cortarse con «…». Con la letra normal, los 176 px de arriba la dejan en UNA
+   línea como pidió el 29/11. `!important` porque el `nowrap` va en línea en la celda (`tareas.escritorio.js` `_filaTareaE_`). */
+.tarl td:nth-child(6){white-space:normal !important;overflow-wrap:normal}
 .chip.tuni{white-space:nowrap}
 /* 02/11 (tareasatras): a menos de 1320 px la tabla (1000 mín.) no cabe y estado y fecha quedaban tras el scroll. Daniel: «ocultar
    columnas en pantallas estrechas: la unidad como punto de color». Se van Responsable y Urgencia (el responsable pasa bajo el título)
