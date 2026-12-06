@@ -1374,9 +1374,12 @@ ul.obj li{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px}
 
 /* 30/11 (v5-01 @14,6, Daniel): la TARJETA de documento — título y datos a la izquierda; a la DERECHA una columna con la referencia (mono, sin mayúsculas ni partirse) ARRIBA y,
    debajo, la píldora de estado con el `›`. (Sustituye a la chapita abajo a la izquierda del 28/11, 23:05: Daniel pidió la referencia «arriba a la derecha, encima de aprobado/revisión».) */
-.fila.fdoc{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:6px 11px}
-.fila.fdoc .a{flex:1 1 0;min-width:0}
-.fila.fdoc .d.dcol{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;white-space:nowrap}
+/* 06/12 (accesible, recorridos 56 y 82): con la letra del sistema al 130-200 % la columna de la derecha (que no se parte) se comía la tarjeta y el TÍTULO quedaba en una
+   columna de 16-98 px, una palabra por línea. Ahora la tarjeta se PARTE: si al título no le quedan ~8 em al lado, la referencia y la píldora bajan DEBAJO (a la derecha)
+   y el título usa todo el ancho. Con la letra normal caben en la misma línea y se ve igual que antes. */
+.fila.fdoc{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 11px}
+.fila.fdoc .a{flex:1 1 8em;min-width:0}
+.fila.fdoc .d.dcol{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px;white-space:nowrap;margin-left:auto;max-width:100%}
 .fila.fdoc .dref{font-size:11px;letter-spacing:.02em;color:var(--ink3);text-transform:none}
 .fila.fdoc .dst{display:flex;align-items:center;gap:6px}
 .fila.fdoc .pil{flex:none;white-space:nowrap}
@@ -1447,8 +1450,23 @@ ul.obj li{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px}
 .tfila>.a{padding-right:34px}
 /* en un modal el ✕ ya ocupa esa esquina (top 11, right 11, 30 px): el icono va a su izquierda, en su misma fila, y el título no pasa por debajo */
 .modal .btn-share.esq{top:4px;right:40px}
-.modal .card:has(.btn-share.esq) .mtit{margin-right:78px}
+/* 06/12 (accesible, recorrido 56): el hueco de los dos botones de la esquina (compartir y ✕) lo guarda un FLOTANTE de su alto (acaban 28 px por debajo del título), no un
+   margen de toda la caja: las líneas de debajo usan el ancho entero. Con la letra al 200 % a 320 px el título quedaba en una columna de 208 px (dos palabras por línea). */
+.modal .card:has(.btn-share.esq) .mtit{margin-right:0}
+.modal .card:has(.btn-share.esq) .mtit::before{content:'';float:right;width:78px;height:28px}
 
 /* 29/11 (N149, v6: «la referencia […] levantada sobre la línea: un pelín más abajo y CENTRADA en la pantalla»): la referencia del visor ocupa el hueco entre el título y los iconos, centrada, un poco más baja. */
 .doc .dh{position:relative}
 .doc .dh small{position:absolute;left:50%;top:calc(50% + 1px);transform:translate(-50%,-50%);margin:0;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+
+/* 05/12 (firma23; Daniel: «lo de cuando se tiene que aprobar 2/3, pues mejorar la interfaz y cómo se pone»). LA FIRMA 2/3 DE LA TRÍADA (`_firmaTriadaHTML_`,
+   comun.js), IGUAL EN LAS DOS CARAS (`movil.css` y `escritorio.css`): una línea con lo que tiene que leer quien mira y una marca por firmante —«✓ José»
+   firmó (verde), «Adrián · pendiente» (discontinua), «✗ José · rechaza» (rojo)—. La barra izquierda, ámbar mientras falte algo; verde si lo tuyo ya está. */
+.tri{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px;padding:7px 10px;border:1px solid var(--line);border-left:2px solid var(--warn);border-radius:var(--r2);background:var(--sur2);text-align:left}
+.tri[data-tri-rol="firmado"]{border-left-color:var(--ok)}
+.tri-l{font-size:12px;line-height:1.4;color:var(--ink2)}
+.tri-fs{display:flex;flex-wrap:wrap;gap:5px}
+.tri-f{font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:2px 8px;border-radius:20px;border:1px dashed var(--line2);color:var(--ink3);white-space:nowrap}
+.tri-f.si{border-style:solid;color:var(--ok);border-color:rgba(62,180,137,.42);background:rgba(62,180,137,.08)}
+.tri-f.no{border-style:solid;color:var(--red2);border-color:rgba(255,74,79,.45);background:rgba(228,30,37,.09)}
+.fila.pfila .tri{grid-column:1/-1;margin:0}

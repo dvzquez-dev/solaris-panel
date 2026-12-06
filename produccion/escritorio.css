@@ -553,6 +553,11 @@ td .av{width:21px;height:21px;border-radius:5px;background:var(--sur2);border:1p
 .nota{font-size:11.5px;color:var(--ink3);line-height:1.6;padding:11px 13px;border-top:1px solid var(--line)}
 [data-qpbox]:empty{display:none}   /* refutar-noche2b: el hueco de «quién puede» vacío no ocupa sitio hasta que se toca una celda */
 .nota b{color:var(--ink2)}
+/* 05/12 (rojos4, probar_clases_escritorio): el panel «Versiones» de un documento (`_versionesHTML_`, comun.js) emite `.avisolargo`, y esa
+   regla sólo estaba en `movil.css`: en el escritorio salía sin caja, a brillo de cuerpo. La misma que el móvil. */
+.avisolargo{margin-top:11px;padding:10px 12px;border-radius:var(--r2);font-size:11.5px;line-height:1.5;
+  border:1px solid rgba(232,145,46,.4);background:rgba(232,145,46,.08);color:#f0d3a4}
+.avisolargo b{color:var(--warn)}
 .vac{padding:26px 14px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.6}
 .vac>b:first-child{display:block;color:var(--ink2);font-family:var(--sans);font-size:13px;font-weight:600;margin-bottom:5px}
 /* El distintivo de BETA. Va en la cabecera y no en Ajustes: tiene que verse SIN buscarlo,
@@ -1562,3 +1567,16 @@ pre.cqcod .cqcopiar.ok{color:#7fd18b;border-color:#7fd18b}
 .cqfrt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .cqfrmod{font-size:10.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:5px;padding:0 6px}
 .cqfrfila .cqcrono{margin-left:0;padding-left:0}
+
+/* 05/12 (firma23; Daniel: «lo de cuando se tiene que aprobar 2/3, pues mejorar la interfaz y cómo se pone»). LA FIRMA 2/3 DE LA TRÍADA (`_firmaTriadaHTML_`,
+   comun.js), IGUAL EN LAS DOS CARAS (`movil.css` y `escritorio.css`): una línea con lo que tiene que leer quien mira y una marca por firmante —«✓ José»
+   firmó (verde), «Adrián · pendiente» (discontinua), «✗ José · rechaza» (rojo)—. La barra izquierda, ámbar mientras falte algo; verde si lo tuyo ya está. */
+.tri{display:flex;flex-direction:column;gap:6px;margin:2px 0 8px;padding:7px 10px;border:1px solid var(--line);border-left:2px solid var(--warn);border-radius:var(--r2);background:var(--sur2);text-align:left}
+.tri[data-tri-rol="firmado"]{border-left-color:var(--ok)}
+.tri-l{font-size:12px;line-height:1.4;color:var(--ink2)}
+.tri-fs{display:flex;flex-wrap:wrap;gap:5px}
+.tri-f{font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:2px 8px;border-radius:20px;border:1px dashed var(--line2);color:var(--ink3);white-space:nowrap}
+.tri-f.si{border-style:solid;color:var(--ok);border-color:rgba(62,180,137,.42);background:rgba(62,180,137,.08)}
+.tri-f.no{border-style:solid;color:var(--red2);border-color:rgba(255,74,79,.45);background:rgba(228,30,37,.09)}
+.parte .trip{margin-top:9px}.parte .trip .tri{margin:0;max-width:640px}
+.dec .tx .tri{margin:7px 0 0}
