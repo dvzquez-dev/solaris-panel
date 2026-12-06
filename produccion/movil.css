@@ -1432,6 +1432,28 @@ ul.obj li{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:5px}
 .reuacc .btn{flex:1 1 auto;white-space:nowrap}
 .reufijar{margin:0 0 12px}
 
+/* 06/12 (galeria, Daniel: «una vista de galería: en cada fila 2 reuniones […] si solo hay una, que sea un rectángulo»): las reuniones sin finalizar
+   en tarjetas, dos por fila; una sola, a todo el ancho. En la tarjeta: título, personas, fecha fijada o «SF», tipo (y «te falta» si toca). */
+.reugal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.reugal.uno{grid-template-columns:minmax(0,1fr)}
+.reucard{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--sur);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer}
+.reucard .rct{display:block;font-size:13.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.reucard .rcm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--mono);font-size:11px;color:var(--ink2);line-height:1.35}
+.reucard .rcn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.reucard .rcico{width:1.25em;height:1.25em;flex:none}
+.reucard .rcsf{color:var(--warn);letter-spacing:.08em;font-weight:600}
+.reucard .rcp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.reucard .rctipo{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.reucard .pil{flex:none;white-space:nowrap}
+/* «‹ Reuniones»: la vuelta a la galería desde la ficha de una reunión (también «atrás» y la pestaña). */
+.reuvolver{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px 4px 2px;margin:0 0 8px;background:none;border:0;
+  color:var(--ink2);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.reuvolver span{font-size:22px;line-height:1;color:var(--red2);margin-top:-2px}
+/* La ficha: cada caja con su aire. «Cuándo puede el equipo» plegado (`.cajbloque`) iba pegado a «Fijar fecha» (margen abajo 0). */
+.reuficha .cajbloque{margin:0 0 10px}
+/* …y con la letra grande el final del título se metía bajo la caja de toque (44 px) de «Compartir enlace»: un hueco a la derecha de su PRIMERA línea. */
+.reuficha .tarj:has(>.btn-share.esq)>.tt+.fila .a>b::before{content:'';float:right;width:32px;height:1em}
+
 /* 28/11 (reuficha, v6-02 @1:44, Daniel: *«que ocupe la fila entera. Que no anden ahí en como divs»*): «Tamaño de slot» y «Dura la reunión», cada uno en su fila ENTERA, como «Visión de disponibilidad»:
    las opciones se reparten el ancho; la duración lleva sus pasos a los lados y el valor en medio. */
 .fullrow .nx{display:flex;width:100%;max-width:100%}
